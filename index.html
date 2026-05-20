@@ -120,7 +120,16 @@
     </section>
 
     <div id="toast" class="toast"></div>
-    <div id="pause-overlay" class="pause-overlay"><div class="label">Paused</div></div>
+    <div id="pause-overlay" class="pause-overlay">
+      <div class="pause-card">
+        <div class="label">Paused</div>
+        <div class="pause-actions">
+          <button id="resume-btn" class="control-btn">Resume</button>
+          <button id="restart-btn" class="control-btn">Restart</button>
+          <button id="home-btn" class="control-btn">Home</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script src="./src/game.js"></script>

@@ -333,6 +333,23 @@ canvas {
 }
 .pause-overlay.visible { display: flex; }
 .pause-overlay .label { font-size: 28px; font-weight: 900; color: var(--gold); text-transform:uppercase; }
+.pause-card {
+  min-width: 260px;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(6,11,28,0.96), rgba(2,3,10,0.9));
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.pause-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.pause-actions .control-btn {
+  min-width: 80px;
+}
 
 .panel {
   flex-direction: column;

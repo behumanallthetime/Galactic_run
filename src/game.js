@@ -158,8 +158,33 @@
     o.stop(ctx.currentTime + time + 0.02);
   }
   function sfxPickup() { playTone(880, 0.12, 'triangle', 0.08); }
-  function sfxPulse() { playTone(520, 0.18, 'sine', 0.14); }
-  function sfxHit() { playTone(160, 0.18, 'sawtooth', 0.18); }
+  function sfxPulse() { playTone(520 + Math.random() * 80, 0.18, Math.random() > 0.5 ? 'sine' : 'triangle', 0.14); }
+  function sfxHit() { playTone(120 + Math.random() * 80, 0.18, Math.random() > 0.5 ? 'sawtooth' : 'square', 0.18); }
+
+  // Background music - simple evolving pad
+  let music = { osc: null, gain: null, running: false };
+  function startMusic() {
+    if (save.muted) return;
+    ensureAudioContext();
+    if (!audio.ctx || music.running) return;
+    const ctx = audio.ctx;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 80;
+    g.gain.value = 0.02;
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start();
+    music.osc = o; music.gain = g; music.running = true;
+  }
+  function stopMusic() {
+    if (!music.running || !audio.ctx) return;
+    try { music.osc.stop(); } catch {}
+    music.osc.disconnect();
+    music.gain.disconnect();
+    music.osc = null; music.gain = null; music.running = false;
+  }
 
   function togglePause() {
     isPaused = !isPaused;
@@ -810,6 +835,13 @@
       });
     }
 
+    const resumeBtn = document.getElementById('resume-btn');
+    const restartBtn = document.getElementById('restart-btn');
+    const homeBtn = document.getElementById('home-btn');
+    if (resumeBtn) resumeBtn.addEventListener('click', () => { if (isPaused) togglePause(); });
+    if (restartBtn) restartBtn.addEventListener('click', () => { if (isPaused) togglePause(); startGame(); });
+    if (homeBtn) homeBtn.addEventListener('click', () => { if (isPaused) togglePause(); switchScreen('home'); });
+
     const exportBtn = document.getElementById('export-save');
     const importBtn = document.getElementById('import-save');
     const importInput = document.createElement('input');
@@ -868,6 +900,9 @@
   setupUiBindings();
   app.dataset.ready = 'true';
   app.dataset.mode = 'home';
+
+  // Start background music when appropriate
+  if (!save.muted) startMusic();
 
   // Swap setInterval for requestAnimationFrame for smoother rendering
   function rafLoop(now) {
