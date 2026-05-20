@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060713">
+  <title>Nebula Tide</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <script src="./src/vendor/three.r128.min.js"></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <canvas id="scene"></canvas>
+    <canvas id="overlay"></canvas>
+
+    <section id="hud" class="hud" aria-label="Game HUD">
+      <div class="hud-row">
+        <div class="hud-item"><span>Score</span><b data-score>0</b></div>
+        <div class="hud-item"><span>Drops</span><b data-drops>0</b></div>
+        <div class="hud-item"><span>Pods</span><b data-pods>0</b></div>
+        <div class="hud-item"><span>Hull</span><b data-hull>3</b></div>
+      </div>
+      <div class="charge">
+        <span>Pulse</span>
+        <i data-pulse></i>
+        <button id="pulse-btn" class="pulse-btn" aria-label="Pulse">Pulse</button>
+      </div>
+    </section>
+
+    <section id="home" class="screen home active">
+      <div class="brand">
+        <span>Original arcade rescue</span>
+        <h1>Nebula Tide</h1>
+        <p>Pilot a comet skiff through living space currents. Rescue lost signal pods before the void closes in.</p>
+        <small class="test-note">Test build: 8000 drops granted for trying ships and upgrades.</small>
+      </div>
+
+      <div class="stats">
+        <div><span>Best</span><b data-best>0</b></div>
+        <div><span>Total Drops</span><b data-total-drops>0</b></div>
+        <div><span>Pods Saved</span><b data-total-pods>0</b></div>
+      </div>
+
+        <div id="leaderboard" class="leaderboard"></div>
+
+      <div class="ship-card">
+        <div class="ship-emblem"></div>
+        <div>
+          <span>Current ship</span>
+          <h2 data-ship-name>Comet Wisp</h2>
+          <p data-ship-trait>Light handling and quick pulse recharge.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="play" class="primary">Launch</button>
+        <div class="grid2">
+          <button data-open="ships">Ships</button>
+          <button data-open="upgrades">Upgrades</button>
+        </div>
+          <button data-open="briefing">Briefing</button>
+          <div class="grid2 small-actions">
+            <button id="export-save">Export Save</button>
+            <button id="import-save">Import Save</button>
+          </div>
+          <div class="grid2 small-actions">
+            <button id="pause-btn">Pause</button>
+            <button id="mute-btn">Mute</button>
+          </div>
+          <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
+            <label for="difficulty" style="color:var(--muted); font-weight:800; font-size:11px;">Difficulty</label>
+            <select id="difficulty" style="min-width:120px;">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+      </div>
+    </section>
+
+    <section id="ships" class="screen panel">
+      <header>
+        <div><span>Hangar</span><h2>Ships</h2></div>
+        <button data-close>Back</button>
+      </header>
+      <div id="ship-list" class="cards"></div>
+    </section>
+
+    <section id="upgrades" class="screen panel">
+      <header>
+        <div><span>Workshop</span><h2>Upgrades</h2></div>
+        <button data-close>Back</button>
+      </header>
+      <div id="upgrade-list" class="upgrade-list"></div>
+    </section>
+
+    <section id="briefing" class="screen panel">
+      <header>
+        <div><span>How to play</span><h2>Briefing</h2></div>
+        <button data-close>Back</button>
+      </header>
+      <div class="briefing-card">
+        <p>Drag anywhere to steer the ship. Collect stardrops, rescue blue signal pods, and avoid red void mines.</p>
+        <p>Double tap or press Space to fire a pulse. Pulse clears nearby mines and pulls collectibles toward you.</p>
+        <p>The tide gets faster every wave. Survive longer to unlock ships and upgrade your skiff.</p>
+      </div>
+    </section>
+
+    <section id="gameover" class="screen over">
+      <div class="over-card">
+        <span>Signal lost</span>
+        <h2>Mission Ended</h2>
+        <div class="final" data-final-score>0</div>
+        <p data-final-text>0 drops recovered</p>
+        <div class="grid2">
+          <button id="retry" class="primary">Retry</button>
+          <button data-close>Home</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+    <div id="pause-overlay" class="pause-overlay"><div class="label">Paused</div></div>
+  </main>
+
+  <script src="./src/game.js"></script>
+</body>
+</html>
