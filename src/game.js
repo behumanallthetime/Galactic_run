@@ -585,13 +585,6 @@
 
   function drawOverlay(dt) {
     overlay.clearRect(0, 0, W, H);
-    if (state === 'play') {
-      overlay.strokeStyle = 'rgba(54,231,255,0.28)';
-      overlay.lineWidth = 1.5;
-      overlay.beginPath();
-      overlay.arc(W / 2, H * 0.61, Math.min(W, H) * 0.31, 0, Math.PI * 2);
-      overlay.stroke();
-    }
     particles = particles.filter(p => {
       p.life -= dt;
       if (p.life <= 0) return false;
@@ -801,7 +794,7 @@
   document.querySelectorAll('[data-open]').forEach(btn => btn.addEventListener('click', () => switchScreen(btn.dataset.open)));
   document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => switchScreen('home')));
 
-  window.NebulaTide = {
+  window.GalacticSpace = {
     start: startGame,
     pulse: firePulse,
     state: () => ({ state, score: Math.floor(score), runDrops, runPods, hull, pulse: Math.round(pulse * 100) })
